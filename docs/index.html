@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sponsor-a-Paw: cover the days a rescue pet waits</title>
+  <meta name="description" content="Rescue pets that wait longest cost the most to care for. Sponsor-a-Paw estimates each pet's wait and lets sponsors cover those days.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500;112,700;112,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%275.5%27 fill=%27none%27 stroke=%27%230e6b65%27 stroke-width=%273%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#feed">Skip to the pets</a>
+  <header class="masthead">
+    <a class="wordmark" href="#top" aria-label="Sponsor-a-Paw home"><span class="hole" aria-hidden="true"></span>Sponsor-a-Paw</a>
+    <nav aria-label="Main">
+      <a href="#feed">Sponsor a pet</a>
+      <a href="#rescuers">For rescuers</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Some rescue pets wait more than 100 days for a home. You can cover their days.</h1>
+      <p class="lede">Each listing gets an expected wait from a model trained on <span data-trained-rows>14,993</span> real PetFinder.my adoptions. A longer wait means more food and vet care for the rescuer to pay for. Sponsors cover those days, a few at a time.</p>
+      <figure class="hero-pet" id="hero-pet" aria-live="polite">
+        <div class="strip strip-lg" aria-hidden="true"></div>
+        <figcaption></figcaption>
+      </figure>
+    </section>
+
+    <section id="feed" class="feed" aria-labelledby="feed-title">
+      <div class="feed-head">
+        <h2 id="feed-title">Pets waiting now</h2>
+        <div class="controls">
+          <fieldset class="segmented">
+            <legend class="sr-only">Show</legend>
+            <label><input type="radio" name="kind" value="all" checked> All</label>
+            <label><input type="radio" name="kind" value="dog"> Dogs</label>
+            <label><input type="radio" name="kind" value="cat"> Cats</label>
+          </fieldset>
+          <label class="sort">Order
+            <select id="sort">
+              <option value="uncovered">Most days still uncovered</option>
+              <option value="wait">Longest expected wait</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p class="demo-note">These listings are made up for this prototype, and payments run in test mode: no money moves.</p>
+      <ol class="tags" id="tags" aria-live="polite"></ol>
+      <p class="more"><button type="button" class="btn ghost" id="show-all" hidden>Show all pets</button></p>
+    </section>
+
+    <section id="rescuers" class="rescuers" aria-labelledby="rescuers-title">
+      <h2 id="rescuers-title">Check a listing before you post it</h2>
+      <p class="section-lede">Fill in what you would put on PetFinder.my. The estimate runs on this device and nothing you type leaves it.</p>
+      <div class="checker">
+        <form id="listing" class="listing-form" novalidate>
+          <div class="row two">
+            <label>Pet's name <input name="name" autocomplete="off" placeholder="Leave empty if not named yet"></label>
+            <label>Species
+              <select name="type"><option value="dog">Dog</option><option value="cat">Cat</option></select>
+            </label>
+          </div>
+          <div class="row three">
+            <label>Age in months <input name="ageMonths" type="number" min="0" max="240" value="24"></label>
+            <label>Breed <select name="breed1"></select></label>
+            <label>Gender
+              <select name="gender"><option value="1">Male</option><option value="2">Female</option><option value="3">Group</option></select>
+            </label>
+          </div>
+          <div class="row three">
+            <label>Size when grown
+              <select name="maturitySize"><option value="1">Small</option><option value="2" selected>Medium</option><option value="3">Large</option><option value="4">Extra large</option></select>
+            </label>
+            <label>Fur
+              <select name="furLength"><option value="1">Short</option><option value="2">Medium</option><option value="3">Long</option></select>
+            </label>
+            <label>Health
+              <select name="health"><option value="1">Healthy</option><option value="2">Minor injury</option><option value="3">Serious injury</option></select>
+            </label>
+          </div>
+          <div class="row three">
+            <label>Vaccinated <select name="vaccinated"><option value="1">Yes</option><option value="2">No</option><option value="3" selected>Not sure</option></select></label>
+            <label>Dewormed <select name="dewormed"><option value="1">Yes</option><option value="2">No</option><option value="3" selected>Not sure</option></select></label>
+            <label>Spayed or neutered <select name="sterilized"><option value="1">Yes</option><option value="2">No</option><option value="3" selected>Not sure</option></select></label>
+          </div>
+          <div class="row three">
+            <label>Main colour <select name="color1"></select></label>
+            <label>State <select name="state"></select></label>
+            <label>Adoption fee (RM) <input name="fee" type="number" min="0" max="3000" value="0"></label>
+          </div>
+          <div class="row three">
+            <label>Photos <input name="photos" type="number" min="0" max="30" value="2"></label>
+            <label>Videos <input name="videos" type="number" min="0" max="8" value="0"></label>
+            <label>Pets you have listed <input name="rescuerListings" type="number" min="1" max="500" value="3"></label>
+          </div>
+          <label>Description <textarea name="description" rows="4" placeholder="Temperament, habits, what home suits this pet"></textarea></label>
+        </form>
+        <div class="result" id="listing-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="how" class="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li><strong>Predict the wait.</strong> A gradient-boosted model reads the listing (age, breed, health, photos, description length and more) and estimates the chance of each wait band, from same-day adoption to more than 100 days.</li>
+        <li><strong>Turn days into a goal.</strong> Expected days times a daily care cost (RM 10 for a dog, RM 6 for a cat by default; shelters set their own) gives the amount a pet needs while it waits.</li>
+        <li><strong>Sponsors cover days.</strong> Sponsors pay for a week, a month or a monthly share. The listing shows which days are covered, and rescuers get tips that shorten the wait itself.</li>
+      </ol>
+      <div class="facts">
+        <article class="model-card" id="model-card" aria-labelledby="model-card-title">
+          <h3 id="model-card-title">The model, measured</h3>
+          <dl></dl>
+          <p class="fine">Validated out of fold with 5 folds grouped by rescuer, so no rescuer's listings are in both training and testing. Wait bands come from PetFinder.my's adoption records; "more than 100 days" counts as 120 days in the goal.</p>
+        </article>
+        <article class="costs" aria-labelledby="costs-title">
+          <h3 id="costs-title">What it costs to run</h3>
+          <table>
+            <tbody>
+              <tr><th scope="row">Hosting</th><td>Static pages on GitHub Pages: RM 0</td></tr>
+              <tr><th scope="row">Predictions</th><td>Run in the visitor's browser from a <span data-model-size>240 KB</span> file: RM 0 per 1,000 users</td></tr>
+              <tr><th scope="row">Payments</th><td>Only the payment provider's fee on each sponsorship (test mode here)</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Sponsor-a-Paw is a prototype for the PetFinder.my AI Fur Good hackathon. It never contacts the live PetFinder.my site. Source code is open (Apache-2.0).</p>
+  </footer>
+
+  <dialog id="pet-dialog" aria-labelledby="pet-title">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">Close</button></form>
+    <div class="dialog-body"></div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

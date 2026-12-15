@@ -1,0 +1,7 @@
+# Competition data never goes into this public repo (redistribution is not allowed).
+*.csv
+*.csv.zip
+data_raw/
+__pycache__/
+*.pyc
+.venv/

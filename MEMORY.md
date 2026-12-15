@@ -1,0 +1,19 @@
+# Standing orders for this repository (Sponsor-a-Paw, PetFinder.my - AI Fur Good)
+
+- Owner: sunilvaliyachalla. Explain things to the owner in simple Malayalam, briefly.
+- Goal: a winning entry for the Kaggle hackathon "PetFinder.my - AI Fur Good" (deadline 2027-02-28 23:59 UTC).
+  Deliverables: Kaggle Writeup (<= 1,500 words) with a cover image, screenshots and a YouTube demo video (<= 3 min);
+  a public Kaggle Notebook that runs end to end; a live working fundraising system that judges can test on fresh
+  inputs, kept online through judging; this public repo.
+- Rubric: Data Science & Modeling 30, Impact & Viability 30, Functionality & UX 20, Operating Cost & Margin 10,
+  Writeup & Video 10. Category awards: Budget Deployment, Community Engagement, Premium Feature ($5k each).
+- Product: Sponsor-a-Paw. A model trained on the PetFinder.my Adoption Prediction data predicts how long each pet
+  will wait; long-stayers get monthly micro-sponsorships sized to their expected care cost; rescuers get what-if
+  tips that shorten the wait. Inference runs in the browser (static site in docs/ on GitHub Pages): about $0 per 1,000 users.
+- Data rules: never scrape or call the live PetFinder.my site; never publish competition data rows, descriptions or
+  photos on the public site (redistribution is not allowed) - the demo shows synthetic pets; only trained model
+  parameters and aggregate statistics leave the notebook. Payments are simulated (sandbox), never real.
+- Branch policy: work on the working branch; never push to the default branch; never force-push.
+- Never invent results: every number in the README, the site or the Writeup comes from a run that is in the notebook.
+- Gates before any push: `python -m unittest discover -s tests` passes; the JS model matches the Python model.
+- Roadmap: plan/ROADMAP.md.

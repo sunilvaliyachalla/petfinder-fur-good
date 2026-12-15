@@ -1,0 +1,48 @@
+{
+ "dogBreeds": {
+  "307": "Mixed breed",
+  "141": "Labrador Retriever",
+  "205": "Shih Tzu",
+  "179": "Poodle",
+  "218": "Terrier",
+  "109": "Golden Retriever",
+  "103": "German Shepherd",
+  "20": "Beagle"
+ },
+ "catBreeds": {
+  "266": "Domestic short hair",
+  "265": "Domestic medium hair",
+  "299": "Tabby",
+  "264": "Domestic long hair",
+  "292": "Siamese",
+  "285": "Persian",
+  "254": "Calico",
+  "243": "American Shorthair"
+ },
+ "states": {
+  "41326": "Selangor",
+  "41401": "Kuala Lumpur",
+  "41327": "Pulau Pinang",
+  "41336": "Johor",
+  "41330": "Perak",
+  "41332": "Negeri Sembilan",
+  "41324": "Melaka",
+  "41335": "Pahang",
+  "41325": "Kedah",
+  "41345": "Sabah",
+  "41342": "Sarawak",
+  "41361": "Terengganu",
+  "41367": "Kelantan",
+  "41380": "Perlis",
+  "41415": "Labuan"
+ },
+ "colors": {
+  "1": "Black",
+  "2": "Brown",
+  "3": "Golden",
+  "4": "Yellow",
+  "5": "Cream",
+  "6": "Gray",
+  "7": "White"
+ }
+}

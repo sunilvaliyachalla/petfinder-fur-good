@@ -1,0 +1,168 @@
+{
+  "rows": 14993,
+  "validation": "5-fold GroupKFold by RescuerID (out-of-fold)",
+  "model": {
+    "qwk": 0.3887,
+    "log_loss": 1.3436,
+    "long_stay_auc": 0.7691,
+    "days_mae": 36.38,
+    "days_spearman": 0.3977
+  },
+  "baseline_prior": {
+    "log_loss": 1.4673,
+    "days_mae": 40.99
+  },
+  "baseline_age_photos": {
+    "qwk": 0.2026,
+    "log_loss": 1.4313,
+    "long_stay_auc": 0.6657
+  },
+  "by_type": {
+    "dog": {
+      "n": 8132,
+      "qwk": 0.3841,
+      "long_stay_auc": 0.7668
+    },
+    "cat": {
+      "n": 6861,
+      "qwk": 0.3743,
+      "long_stay_auc": 0.7716
+    }
+  },
+  "calibration_long_stay": [
+    {
+      "decile": 0,
+      "predicted": 0.0533,
+      "observed": 0.0367,
+      "n": 1500
+    },
+    {
+      "decile": 1,
+      "predicted": 0.0906,
+      "observed": 0.0861,
+      "n": 1499
+    },
+    {
+      "decile": 2,
+      "predicted": 0.1271,
+      "observed": 0.1033,
+      "n": 1500
+    },
+    {
+      "decile": 3,
+      "predicted": 0.1685,
+      "observed": 0.1575,
+      "n": 1498
+    },
+    {
+      "decile": 4,
+      "predicted": 0.2136,
+      "observed": 0.212,
+      "n": 1500
+    },
+    {
+      "decile": 5,
+      "predicted": 0.2646,
+      "observed": 0.2835,
+      "n": 1499
+    },
+    {
+      "decile": 6,
+      "predicted": 0.326,
+      "observed": 0.3336,
+      "n": 1499
+    },
+    {
+      "decile": 7,
+      "predicted": 0.4014,
+      "observed": 0.4256,
+      "n": 1499
+    },
+    {
+      "decile": 8,
+      "predicted": 0.4963,
+      "observed": 0.503,
+      "n": 1499
+    },
+    {
+      "decile": 9,
+      "predicted": 0.6427,
+      "observed": 0.658,
+      "n": 1500
+    }
+  ],
+  "confusion": {
+    "0": {
+      "0": 26,
+      "1": 133,
+      "2": 75,
+      "3": 38,
+      "4": 17
+    },
+    "1": {
+      "0": 143,
+      "1": 1278,
+      "2": 1315,
+      "3": 806,
+      "4": 337
+    },
+    "2": {
+      "0": 83,
+      "1": 786,
+      "2": 1048,
+      "3": 848,
+      "4": 593
+    },
+    "3": {
+      "0": 102,
+      "1": 624,
+      "2": 1014,
+      "3": 931,
+      "4": 1287
+    },
+    "4": {
+      "0": 56,
+      "1": 269,
+      "2": 585,
+      "3": 636,
+      "4": 1963
+    }
+  },
+  "thresholds": [
+    1.7923,
+    2.2098,
+    2.4355,
+    2.8407
+  ],
+  "best_iterations": [
+    198,
+    106,
+    151,
+    187,
+    103
+  ],
+  "feature_importance_gain": {
+    "rescuer_count": 23230.3,
+    "Age": 19167.4,
+    "Breed1": 10842.1,
+    "desc_words": 9946.8,
+    "PhotoAmt": 9552.7,
+    "breed_freq": 7569.5,
+    "Sterilized": 5376.7,
+    "State": 3453.8,
+    "Quantity": 2897.5,
+    "Fee": 2205.7,
+    "Gender": 2106.4,
+    "Color1": 2099.7,
+    "FurLength": 1917.3,
+    "MaturitySize": 1774.8,
+    "Vaccinated": 1666.5,
+    "Color2": 1619.2,
+    "is_mixed": 1537.8,
+    "Dewormed": 1193.9,
+    "Type": 562.7,
+    "VideoAmt": 283.8,
+    "Health": 258.9,
+    "has_name": 246.9
+  }
+}
