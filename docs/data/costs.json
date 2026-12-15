@@ -1,0 +1,95 @@
+{
+ "checked": "2026-12-15",
+ "first_visit": {
+  "files": {
+   "index.html": 3280,
+   "styles.css": 3143,
+   "app.js": 7083,
+   "model.js": 2155,
+   "guard.js": 1297,
+   "model/model.json": 65146,
+   "model/guard.json": 45743,
+   "data/pets.json": 2426,
+   "data/labels.json": 448,
+   "data/costs.json": 1000
+  },
+  "bytes_gzip": 131721,
+  "kb_gzip": 128.6
+ },
+ "per_1000_users": {
+  "download_mb": 131.7,
+  "hosting_rm": 0,
+  "predictions_rm": 0,
+  "guard_rm": 0
+ },
+ "first_visits_within_pages_allowance": 759180,
+ "guard_live": {
+  "free_sponsorship_checks_per_day": 100000,
+  "cpu_limit_ms": 10,
+  "measured_ms": {
+   "guard_load_ms": 1.3607,
+   "guard_score_ms": 0.0071,
+   "wait_model_load_ms": 2.3715,
+   "wait_model_predict_ms": 0.2674
+  }
+ },
+ "gifts": [
+  {
+   "gift": "a week for a cat",
+   "amount_rm": 42,
+   "fee_fpx_rm": 1.16,
+   "fee_card_rm": 2.26,
+   "to_shelter_fpx_pct": 97.2,
+   "to_shelter_card_pct": 94.6
+  },
+  {
+   "gift": "a week for a dog",
+   "amount_rm": 70,
+   "fee_fpx_rm": 1.66,
+   "fee_card_rm": 3.1,
+   "to_shelter_fpx_pct": 97.6,
+   "to_shelter_card_pct": 95.6
+  },
+  {
+   "gift": "a month for a cat",
+   "amount_rm": 180,
+   "fee_fpx_rm": 3.64,
+   "fee_card_rm": 6.4,
+   "to_shelter_fpx_pct": 98.0,
+   "to_shelter_card_pct": 96.4
+  },
+  {
+   "gift": "a month for a dog",
+   "amount_rm": 300,
+   "fee_fpx_rm": 5.8,
+   "fee_card_rm": 10.0,
+   "to_shelter_fpx_pct": 98.1,
+   "to_shelter_card_pct": 96.7
+  }
+ ],
+ "sources": {
+  "github_pages": {
+   "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+   "facts": "Soft bandwidth limit of 100 GB per month; published sites at most 1 GB; not intended for sites primarily directed at commercial transactions.",
+   "bandwidth_gb_per_month": 100
+  },
+  "cloudflare_workers": {
+   "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+   "facts": "Workers Free: 100,000 requests per day and 10 ms of CPU time per invocation; requests to static assets are free and unlimited.",
+   "free_requests_per_day": 100000,
+   "free_cpu_ms": 10
+  },
+  "stripe_my": {
+   "url": "https://stripe.com/en-my/pricing",
+   "facts": "3% + RM 1.00 per successful transaction for domestic cards.",
+   "percent": 3.0,
+   "fixed_rm": 1.0
+  },
+  "hitpay_my_fpx": {
+   "url": "https://www.hitpayapp.com/my/pricing",
+   "facts": "FPX online banking: 1.8% + RM 0.40 per transaction.",
+   "percent": 1.8,
+   "fixed_rm": 0.4
+  }
+ }
+}

@@ -384,7 +384,7 @@ END_MD = """## 8. Limits
 - The data are PetFinder.my listings from the original competition period; adoption patterns, fees and costs may
   have shifted since. The website states its assumptions next to every number.
 - The model sees listing fields only (no photo pixels or text meaning), so it can run free in any browser. Photo
-  quality and description tone surely matter too; they are the next step if a server is ever affordable.
+  quality and description tone may matter too; they are the next step if a server is ever affordable.
 - What-if tips are associations in the data, not promises.
 - The donation guard is measured on simulated logs, as described above. Large first gifts look like generous
   sponsors and are left to the payment provider's card checks. On a live site the guard runs where payments are

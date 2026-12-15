@@ -10,7 +10,7 @@ Hackathon: PetFinder.my - AI Fur Good (Kaggle). Deadline 2027-02-28 23:59 UTC.
 | 3 | Web app MVP: sponsor feed ranked by uncovered days, pet dialog with wait bands and care goal, test-mode checkout with safeguards, rescuer listing checker with what-if tips | done (first version) |
 | 4 | Safeguards: rate limits, honeypot, anomaly scoring of donation events (synthetic logs) | done 2026-12-15: `ml/guard.py` + `docs/guard.js`; Isolation Forest holds 47% of simulated abuse at 0.8% ordinary false holds (rule baseline 60% at 5.6%); JS parity exact; unit tests 6/6, Playwright 14/14 (desktop + phone) |
 | 5 | Kaggle Notebook (private first, public at submission) reproducing training, validation and error analysis | pending |
-| 6 | GitHub Pages deployment (owner enables Pages once), cost model per 1,000 users | pending |
+| 6 | GitHub Pages deployment (owner enables Pages once), cost model per 1,000 users | cost model done 2026-12-15 (`ml/cost_model.py` -> `docs/data/costs.json`, shown on the site; 128.6 KB per first visit, RM 0 per 1,000 users plus the payment fee); Pages: waiting for the owner to enable it (Settings > Pages > branch `sponsor-a-paw`, folder `/docs`) |
 | 7 | Writeup draft (<= 1,500 words), screenshots, cover image, demo-video script | pending |
 | 8 | Owner: record the video, submit the Writeup | owner |
 

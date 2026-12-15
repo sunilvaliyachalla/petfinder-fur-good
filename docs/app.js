@@ -415,11 +415,47 @@ async function main() {
   $("#sort").addEventListener("change", renderFeed);
   $("#show-all").addEventListener("click", () => { showAll = true; renderFeed(); });
   setupChecker();
+  fetch("data/costs.json")
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+    .then(renderCosts, (err) => {
+      $("#costs tbody").replaceChildren(row("Costs", `The cost figures could not load (${err.message}). Reload to try again.`));
+    });
   loadGuard().then(renderGuardCard, (err) => {
     $("#guard-card dl").replaceChildren(Object.assign(document.createElement("dd"), {
       textContent: `The guard model could not load (${err.message}); sponsorships wait until it does.`,
     }));
   });
+}
+
+function row(head, text) {
+  const tr = document.createElement("tr");
+  const th = document.createElement("th"); th.scope = "row"; th.textContent = head;
+  const td = document.createElement("td"); td.textContent = text;
+  tr.append(th, td);
+  return tr;
+}
+
+/** The cost table, from docs/data/costs.json (written by ml/cost_model.py from measured sizes and published prices). */
+function renderCosts(c) {
+  const n = (v) => Number(v).toLocaleString("en-MY");
+  const ms = (v) => (v < 0.1 ? v.toFixed(3) : v.toFixed(1));
+  const t = c.guard_live.measured_ms;
+  const gift = c.gifts.find((g) => g.amount_rm === 70) || c.gifts[0];
+  $("#costs tbody").replaceChildren(
+    row("Hosting", `Static files: RM 0. A first visit downloads ${c.first_visit.kb_gzip} KB, so 1,000 visitors use ${c.per_1000_users.download_mb} MB of GitHub Pages' 100 GB a month (about ${n(c.first_visits_within_pages_allowance)} first visits).`),
+    row("Predictions", `In the visitor's browser: RM 0 per 1,000 users. The model loads in ${ms(t.wait_model_load_ms)} ms and answers in ${ms(t.wait_model_predict_ms)} ms on our test machine.`),
+    row("Abuse checks", `In the browser for this demo. Live: a Cloudflare Worker, free for up to ${n(c.guard_live.free_sponsorship_checks_per_day)} checks a day; a check takes ${ms(t.guard_score_ms)} ms after a ${ms(t.guard_load_ms)} ms model load, inside the free plan's ${c.guard_live.cpu_limit_ms} ms.`),
+    row("Payments", `Only the provider's fee: on a RM ${gift.amount_rm} gift, RM ${gift.fee_fpx_rm.toFixed(2)} by FPX (HitPay) to RM ${gift.fee_card_rm.toFixed(2)} by card (Stripe), so ${gift.to_shelter_card_pct}% to ${gift.to_shelter_fpx_pct}% reaches the shelter. Test mode here.`),
+  );
+  const p = $("#costs-sources");
+  p.replaceChildren(`Prices and limits read on ${c.checked} from `);
+  const names = { github_pages: "GitHub Pages limits", cloudflare_workers: "Cloudflare Workers pricing", stripe_my: "Stripe Malaysia", hitpay_my_fpx: "HitPay Malaysia" };
+  Object.entries(c.sources).forEach(([key, src], i, all) => {
+    const link = document.createElement("a");
+    link.href = src.url; link.textContent = names[key] || key; link.rel = "noopener";
+    p.append(link, i < all.length - 2 ? ", " : i === all.length - 2 ? " and " : ". ");
+  });
+  p.append("GitHub Pages hosts this test-mode demo; its terms exclude sites mainly for commercial transactions, so a live version would serve the same files from a host that allows payments, such as Cloudflare Pages, where static files are free.");
 }
 
 function renderGuardCard(guard) {

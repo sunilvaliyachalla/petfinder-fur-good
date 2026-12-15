@@ -21,5 +21,8 @@
   `ml/guard.py`, `docs/guard.js` and `docs/app.js` together, then re-run `python ml/guard.py`.
 - Cloud sandbox setup: Python venv with pandas, scikit-learn, lightgbm; `npm install` (Playwright 1.63.0 uses the
   browsers in PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers); competition CSVs live outside the repo.
-- Last verified: 2026-12-15, phase 4: unit tests 6/6, model parity and guard parity OK, Playwright 14/14.
+- After any change under docs/, run `python ml/cost_model.py` (a unit test fails if docs/data/costs.json is stale).
+- GitHub Pages' terms exclude sites mainly for commercial transactions: keep the demo in test mode; a live version
+  moves the static files to a host that allows payments.
+- Last verified: 2026-12-15, phase 6 cost model: unit tests 8/8, model and guard parity OK, Playwright 14/14.
 - Roadmap: plan/ROADMAP.md.

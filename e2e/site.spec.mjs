@@ -46,7 +46,7 @@ test("feed ranks waiting pets and can show every pet", async ({ page }) => {
   await beat(page);
 });
 
-test("model cards show measured numbers for both models", async ({ page }) => {
+test("model cards and costs show measured numbers", async ({ page }) => {
   await start(page);
   const model = page.locator("#model-card dd");
   await expect(model).toHaveCount(4);
@@ -55,6 +55,11 @@ test("model cards show measured numbers for both models", async ({ page }) => {
   await expect(guard).toHaveCount(2);
   await expect(guard.nth(0)).toHaveText(/^\d+(\.\d)?%$/);
   await expect(guard.nth(1)).toHaveText(/^\d+(\.\d)?%$/);
+  const costs = page.locator("#costs tbody tr");
+  await expect(costs).toHaveCount(4);
+  await expect(costs.nth(0)).toContainText(/downloads \d+(\.\d)? KB/);
+  await expect(costs.nth(3)).toContainText(/reaches the shelter/);
+  await expect(page.locator("#costs-sources a")).toHaveCount(4);
   await page.locator("#guard-card").scrollIntoViewIfNeeded();
   await beat(page, 1200);
 });

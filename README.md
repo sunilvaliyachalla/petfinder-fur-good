@@ -61,6 +61,30 @@ them. **These numbers show that the guard catches the patterns we simulated; the
 fraud.** In the demo the guard runs in the browser; a live deployment runs the same model where payments are
 confirmed, so a script cannot skip it. Full numbers: [`ml/guard_report.json`](ml/guard_report.json).
 
+## What it costs to run
+
+[`ml/cost_model.py`](ml/cost_model.py) measures every file a first visit downloads and how long the browser
+models take, reads prices from the providers' pages (listed in the file with the date), and writes
+[`docs/data/costs.json`](docs/data/costs.json), which the site's cost table shows. A unit test fails if a site file
+changes without re-running it.
+
+- **Hosting:** a first visit downloads 128.6 KB compressed, so 1,000 visitors use
+  131.7 MB of GitHub Pages' 100 GB monthly allowance: RM 0.
+- **Predictions and the donation guard:** run in the browser: RM 0 per 1,000 users. A live site would run the guard
+  where payments are confirmed, in a Cloudflare Worker whose free plan allows 100,000 requests a day.
+- **Payments:** only the provider's fee. On a RM 70 gift that is RM 1.66 by FPX (HitPay) to
+  RM 3.10 by card (Stripe), so 95.6% to 97.6% reaches the shelter.
+- GitHub Pages hosts this **test-mode** demo. Its terms exclude sites mainly for commercial transactions, so a live
+  version would serve the same static files from a host that allows payments, such as Cloudflare Pages.
+
+## The notebook
+
+[`notebook/sponsor-a-paw.ipynb`](notebook/sponsor-a-paw.ipynb) (also on Kaggle, private until submission) runs
+`ml/train.py` and `ml/guard.py` at a pinned commit, checks that the model file it builds is byte-identical to the one
+the website loads, and adds calibration, how much of the long-wait population the ranked feed reaches first, error
+analysis by segment, the rescuer what-if effects, care goals and the guard results. Rebuild it with
+`SPA_REPO=. PF_DATA=/path/to/train.csv python notebook/build.py --execute`.
+
 ## Run it
 
 ```bash
@@ -68,6 +92,7 @@ python ml/train.py --data /path/to/train.csv          # writes docs/model/model.
 python ml/make_demo_pets.py                            # writes the synthetic demo pets
 python -m http.server -d docs 8080                     # open http://localhost:8080
 python ml/guard.py                                     # writes docs/model/guard.json and ml/guard_report.json
+python ml/cost_model.py                                # writes docs/data/costs.json (after any site change)
 python -m unittest discover -s tests                   # pipelines + browser parity for both models (needs node)
 npm install && npx playwright test                     # end-to-end, desktop and phone, a video per test
 ```
