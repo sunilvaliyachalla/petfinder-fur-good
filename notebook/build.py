@@ -97,8 +97,10 @@ if missing:
         versions = "this environment's (pinned versions unavailable; numbers may differ in the last digits)"
 else:
     versions = "pinned (already installed)"
-WORK = pathlib.Path("/kaggle/working/out" if ON_KAGGLE else "out")
+WORK = pathlib.Path("/kaggle/working/out" if ON_KAGGLE else "out")  # published outputs: models and reports
 WORK.mkdir(parents=True, exist_ok=True)
+SCRATCH = pathlib.Path(tempfile.gettempdir(), "spa-scratch")  # per-listing predictions stay out of the outputs
+SCRATCH.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(REPO / "ml"))
 commit = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 print(json.dumps({{"code": commit, "data": DATA if ON_KAGGLE else "local copy of train.csv",
@@ -173,7 +175,7 @@ similar pets; letting one rescuer's listings sit on both sides of a split inflat
 days (0.5, 4, 19, 60, and 120 for the open "over 100 days" band, an assumption the site states)."""
 
 TRAIN_CODE = '''log = run("ml/train.py", "--data", DATA, "--out", WORK / "model", "--report", WORK / "report.json",
-          "--oof", WORK / "oof.npy", "--booster", WORK / "booster.txt")
+          "--oof", SCRATCH / "oof.npy", "--booster", SCRATCH / "booster.txt")
 print("\\n".join(line for line in log.splitlines() if line.startswith(("fold", "wrote"))))
 report = json.loads((WORK / "report.json").read_text())
 published = json.loads((REPO / "ml/report.json").read_text())
@@ -194,7 +196,7 @@ The site shows each pet's chance of waiting past 100 days and ranks the sponsor 
 Both only make sense if the probabilities mean what they say, and if ranking by them actually surfaces the pets
 that end up waiting."""
 
-CAL_CODE = '''oof = np.load(WORK / "oof.npy")
+CAL_CODE = '''oof = np.load(SCRATCH / "oof.npy")
 p_long = oof[:, 4]
 cal = pd.DataFrame(report["calibration_long_stay"])
 order = np.argsort(-p_long)
@@ -302,7 +304,7 @@ ax.grid(axis="y", visible=False)
 plt.tight_layout()
 plt.show()
 
-booster = lgb.Booster(model_file=str(WORK / "booster.txt"))
+booster = lgb.Booster(model_file=str(SCRATCH / "booster.txt"))
 class_days = np.array(train.CLASS_DAYS)
 def expected(frame):
     return booster.predict(frame[train.FEATURES]) @ class_days
