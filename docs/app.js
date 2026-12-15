@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Sponsor-a-Paw front end: everything runs in the browser.
 import { WaitModel, careGoal } from "./model.js";
+import { Guard, hashEmail } from "./guard.js";
 
 const DAILY_COST = { dog: 10, cat: 6 }; // RM per day; an assumption shelters can change
 const MAX_SQUARES = 130;
@@ -9,14 +10,18 @@ const LATE_DAY = 100;
 const RATE_LIMIT = { count: 5, windowMs: 10 * 60 * 1000 };
 const MIN_FILL_MS = 2500;
 const STORE = "spa.v1";
+const DAY_S = 86400;
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const rm = (n) => `RM ${Math.round(n).toLocaleString("en-MY")}`;
 
 const store = {
   read() {
-    try { return JSON.parse(localStorage.getItem(STORE)) || { sponsored: {}, times: [] }; }
-    catch { return { sponsored: {}, times: [] }; }
+    let state;
+    try { state = JSON.parse(localStorage.getItem(STORE)); } catch { state = null; }
+    state = state && typeof state === "object" ? state : {};
+    // `tries` is this browser's last 24 hours of sponsorship attempts, for the guard.
+    return { sponsored: state.sponsored || {}, tries: Array.isArray(state.tries) ? state.tries : [] };
   },
   write(state) {
     try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* private mode: keep in memory */ }
@@ -217,15 +222,36 @@ function openPet(id) {
   msg.setAttribute("role", "status");
   form.append(pay, msg);
   const opened = Date.now();
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const problem = checkSponsorship(form, opened, chosen.days * perDay);
+    const amount = chosen.days * perDay;
+    const now = Date.now();
+    const attempt = { t: now / 1000, amount, fill: now - opened, email: hashEmail(form.email.value), pet: p.id };
+    const problem = checkSponsorship(form, opened, amount);
     if (problem) {
+      logTry({ ...attempt, ok: false });
       msg.className = "notice err";
       msg.textContent = problem;
       return;
     }
-    record(p.id, chosen.days, chosen.days * perDay);
+    pay.disabled = true;
+    let verdict;
+    try {
+      verdict = (await loadGuard()).assess(recentTries(attempt.t), attempt);
+    } catch (err) {
+      pay.disabled = false;
+      msg.className = "notice err";
+      msg.textContent = `The safety check could not load (${err.message}), so this sponsorship was not taken. Try again in a moment.`;
+      return;
+    }
+    logTry({ ...attempt, ok: true, held: verdict.held });
+    if (verdict.held) {
+      msg.className = "notice hold";
+      const why = verdict.reasons.length ? verdict.reasons.slice(0, 3).join("; ") : "this pattern of sponsorships is unusual";
+      msg.textContent = `Held for review: ${why}. A volunteer checks held sponsorships within a day, and nothing is charged before then. Test mode: no money moved.`;
+      return;
+    }
+    record(p.id, chosen.days, amount);
     const after = enrich(base);
     renderStrip(strip, after.days, after.covered, Math.min(chosen.days, after.covered));
     msg.className = "notice";
@@ -255,16 +281,41 @@ function checkSponsorship(form, opened, amount) {
   const email = String(data.get("email") || "").trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return "Enter an email address for the receipt, such as name@example.com.";
   if (amount < 5 || amount > 2000) return "Sponsorships run from RM 5 to RM 2,000 at a time.";
-  const now = Date.now();
-  saved.times = (saved.times || []).filter((t) => now - t < RATE_LIMIT.windowMs);
-  if (saved.times.length >= RATE_LIMIT.count) return "Too many sponsorships from this browser in 10 minutes. Try again later.";
+  const now = Date.now() / 1000;
+  const recent = saved.tries.filter((a) => a.ok && now - a.t < RATE_LIMIT.windowMs / 1000);
+  if (recent.length >= RATE_LIMIT.count) return "Too many sponsorships from this browser in 10 minutes. Try again later.";
   return "";
+}
+
+/** This browser's tries from the last 24 hours, oldest first. */
+function recentTries(now = Date.now() / 1000) {
+  return saved.tries.filter((a) => now - a.t < DAY_S).sort((a, b) => a.t - b.t);
+}
+
+function logTry(attempt) {
+  saved.tries = [...recentTries(attempt.t), attempt];
+  store.write(saved);
+}
+
+let guardPromise;
+/** The guard model (about 130 KB) loads after the page, and once. */
+function loadGuard() {
+  guardPromise ||= fetch("model/guard.json")
+    .then((res) => {
+      if (!res.ok) throw new Error(`guard model HTTP ${res.status}`);
+      return res.json();
+    })
+    .then((json) => new Guard(json))
+    .catch((err) => {
+      guardPromise = undefined; // let the next try fetch again
+      throw err;
+    });
+  return guardPromise;
 }
 
 function record(id, days, amount) {
   const s = saved.sponsored[id] || { days: 0, count: 0, amount: 0 };
   saved.sponsored[id] = { days: s.days + days, count: s.count + 1, amount: s.amount + amount };
-  saved.times = [...(saved.times || []), Date.now()];
   store.write(saved);
 }
 
@@ -364,6 +415,25 @@ async function main() {
   $("#sort").addEventListener("change", renderFeed);
   $("#show-all").addEventListener("click", () => { showAll = true; renderFeed(); });
   setupChecker();
+  loadGuard().then(renderGuardCard, (err) => {
+    $("#guard-card dl").replaceChildren(Object.assign(document.createElement("dd"), {
+      textContent: `The guard model could not load (${err.message}); sponsorships wait until it does.`,
+    }));
+  });
+}
+
+function renderGuardCard(guard) {
+  const m = guard.json.metrics || {};
+  const pct = (v) => (v == null ? "n/a" : `${v < 0.1 ? (v * 100).toFixed(1) : Math.round(v * 100)}%`);
+  const rows = [
+    ["Simulated abuse held for review", pct(m.recall)],
+    ["Ordinary sponsors held by mistake", pct(m.false_hold_rate)],
+  ];
+  $("#guard-card dl").replaceChildren(...rows.flatMap(([k, v]) => {
+    const dt = document.createElement("dt"); dt.textContent = k;
+    const dd = document.createElement("dd"); dd.textContent = v;
+    return [dt, dd];
+  }));
 }
 
 main().catch((err) => {

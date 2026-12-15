@@ -15,5 +15,11 @@
   parameters and aggregate statistics leave the notebook. Payments are simulated (sandbox), never real.
 - Branch policy: work on the working branch; never push to the default branch; never force-push.
 - Never invent results: every number in the README, the site or the Writeup comes from a run that is in the notebook.
-- Gates before any push: `python -m unittest discover -s tests` passes; the JS model matches the Python model.
+- Gates before any push: `python -m unittest discover -s tests` passes (both models' JS parity included);
+  `npx playwright test` passes on desktop and phone (a video per test; never commit videos).
+- Donation guard (`ml/guard.py`, `docs/guard.js`): mirrors the site's free checks and features; change
+  `ml/guard.py`, `docs/guard.js` and `docs/app.js` together, then re-run `python ml/guard.py`.
+- Cloud sandbox setup: Python venv with pandas, scikit-learn, lightgbm; `npm install` (Playwright 1.63.0 uses the
+  browsers in PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers); competition CSVs live outside the repo.
+- Last verified: 2026-12-15, phase 4: unit tests 6/6, model parity and guard parity OK, Playwright 14/14.
 - Roadmap: plan/ROADMAP.md.

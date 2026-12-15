@@ -151,6 +151,8 @@ select, input, textarea {
 .model-card dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0 0 12px; }
 .model-card dt { color: var(--ink-soft); }
 .model-card dd { margin: 0; font-weight: 700; }
+.guard-card { grid-column: 1 / -1; }
+.guard-card > p:first-of-type { max-width: var(--measure); margin-top: 0; }
 .fine { font-size: 0.88rem; color: var(--ink-soft); margin: 0; }
 .costs table { border-collapse: collapse; width: 100%; }
 .costs th, .costs td { text-align: left; vertical-align: top; padding: 8px 0; border-top: 1px solid var(--line); }
@@ -174,3 +176,4 @@ dialog::backdrop { background: rgba(23, 49, 47, 0.55); }
 .checkout .hp { position: absolute; left: -9999px; }
 .notice { border-left: 4px solid var(--kennel); background: var(--mist); padding: 10px 12px; border-radius: 0 8px 8px 0; margin: 0; }
 .notice.err { border-left-color: var(--hibiscus); }
+.notice.hold { border-left-color: var(--tag); background: #fdf6e1; }

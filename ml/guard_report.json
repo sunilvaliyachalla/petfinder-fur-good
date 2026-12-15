@@ -1,0 +1,112 @@
+{
+  "note": "Synthetic sponsorship logs with attack patterns written by us; shows the detector catches those patterns, not how it does on real fraud.",
+  "seed": 7,
+  "ordinary_browsers": 20000,
+  "attack_scale": 2.5,
+  "days": {
+    "train": 20,
+    "valid": 5,
+    "test": 5
+  },
+  "log": {
+    "tries": 33691,
+    "by_kind": {
+      "ordinary": 31121,
+      "high_value": 169,
+      "card_testing": 778,
+      "email_cycling": 443,
+      "bot_burst": 530,
+      "retry_hammer": 650
+    },
+    "blocked_by_free_checks": {
+      "ordinary": 1197,
+      "card_testing": 294,
+      "bot_burst": 267,
+      "retry_hammer": 450
+    },
+    "scored_tries": 31483,
+    "scored_attack_share": 0.0495187879172887
+  },
+  "free_checks_block_rate": {
+    "ordinary": 0.03846277433244433,
+    "high_value": 0.0,
+    "card_testing": 0.37789203084832906,
+    "email_cycling": 0.0,
+    "bot_burst": 0.5037735849056604,
+    "retry_hammer": 0.6923076923076923
+  },
+  "forest": {
+    "trees": 100,
+    "max_samples": 256,
+    "threshold": 0.6162341695890666,
+    "max_false_hold_valid": 0.01
+  },
+  "valid": {
+    "tries": 5365,
+    "attack_tries": 194,
+    "held": 145,
+    "recall": 0.4845360824742268,
+    "precision": 0.6482758620689655,
+    "false_hold_rate": 0.009862695803519629,
+    "recall_after_first_try": 0.6103896103896104,
+    "recall_by_kind": {
+      "card_testing": 0.5098039215686274,
+      "bot_burst": 0.4583333333333333,
+      "email_cycling": 0.6415094339622641,
+      "high_value": 0.0,
+      "retry_hammer": 0.6571428571428571
+    },
+    "roc_auc": 0.9153706136722044,
+    "pr_auc": 0.5550411672191092
+  },
+  "test": {
+    "tries": 5175,
+    "attack_tries": 220,
+    "held": 142,
+    "recall": 0.4681818181818182,
+    "precision": 0.7253521126760564,
+    "false_hold_rate": 0.007870837537840566,
+    "recall_after_first_try": 0.5953757225433526,
+    "recall_by_kind": {
+      "card_testing": 0.5384615384615384,
+      "bot_burst": 0.4,
+      "email_cycling": 0.5510204081632653,
+      "high_value": 0.0,
+      "retry_hammer": 0.6551724137931034
+    },
+    "roc_auc": 0.9105210531143932,
+    "pr_auc": 0.5890259367896657
+  },
+  "rule_baseline_test": {
+    "tries": 5175,
+    "attack_tries": 220,
+    "held": 409,
+    "recall": 0.6045454545454545,
+    "precision": 0.3251833740831296,
+    "false_hold_rate": 0.05570131180625631,
+    "recall_after_first_try": 0.7687861271676301,
+    "recall_by_kind": {
+      "card_testing": 0.6,
+      "bot_burst": 0.6,
+      "email_cycling": 0.6326530612244898,
+      "high_value": 0.045454545454545456,
+      "retry_hammer": 1.0
+    }
+  },
+  "test_at_rule_false_hold_rate": {
+    "tries": 5175,
+    "attack_tries": 220,
+    "held": 385,
+    "recall": 0.6772727272727272,
+    "precision": 0.38701298701298703,
+    "false_hold_rate": 0.047628657921291624,
+    "recall_after_first_try": 0.861271676300578,
+    "recall_by_kind": {
+      "card_testing": 0.7384615384615385,
+      "bot_burst": 0.6181818181818182,
+      "email_cycling": 0.7346938775510204,
+      "high_value": 0.09090909090909091,
+      "retry_hammer": 1.0
+    }
+  }
+}

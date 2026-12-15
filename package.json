@@ -1,0 +1,13 @@
+{
+  "name": "sponsor-a-paw",
+  "private": true,
+  "description": "Sponsor-a-Paw: end-to-end tests for the static site in docs/",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

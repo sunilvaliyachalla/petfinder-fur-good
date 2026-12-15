@@ -32,13 +32,44 @@ Calibration of "waits past 100 days": in the most confident tenth of listings th
 and 66% actually waited that long; in the least confident tenth, 5% vs
 4%. Full numbers: [`ml/report.json`](ml/report.json).
 
+## The donation guard
+
+Free checks run first: a hidden honeypot field, at least 2.5 seconds to fill the form, at most 5 sponsorships
+per browser in 10 minutes, RM 5 to RM 2,000 a gift, and a valid receipt email. A second model then scores every
+sponsorship that passes them against the same browser's recent tries (amount, time to fill the form, gap since the
+last try, how many sponsorships, receipt emails, pets and repeated amounts, blocked tries) and **holds unusual ones
+for a volunteer to review** before they count, with the reasons in plain words.
+
+There is no real donation log, so [`ml/guard.py`](ml/guard.py) simulates 30 days: 20,000 ordinary sponsor
+browsers (single gifts, people who sponsor several pets in one sitting, typos, autofill) plus five abuse patterns we
+wrote ourselves (stolen-card testing, scripted bursts, one browser cycling receipt emails, big first gifts, and
+blocked tries followed by successes). An Isolation Forest is fitted **without labels** on days 0-19, the hold
+threshold is set on days 20-24 so that at most 1% of ordinary sponsors are held, and days 25-29 are the test.
+
+| Test window (5,175 sponsorships, 220 of them abuse) | Isolation Forest | Hand-written velocity rule |
+|---|---:|---:|
+| Abuse held for review | 47% | 60% |
+| ... not counting each browser's first try | 60% | 77% |
+| Ordinary sponsors held by mistake | 0.8% | 5.6% |
+| Held sponsorships that were abuse | 73% | 33% |
+| Abuse held when both may hold about 5% of ordinary sponsors | 68% | 60% |
+
+The free checks alone block 38% of card-testing tries, 50% of scripted bursts and 69% of the blocked-then-success
+pattern before scoring (and 3.8% of ordinary tries, mostly email typos that are then fixed). Large first gifts are
+not caught (0%): they look like generous sponsors, so the site relies on the payment provider's card checks for
+them. **These numbers show that the guard catches the patterns we simulated; they are not a measurement of real
+fraud.** In the demo the guard runs in the browser; a live deployment runs the same model where payments are
+confirmed, so a script cannot skip it. Full numbers: [`ml/guard_report.json`](ml/guard_report.json).
+
 ## Run it
 
 ```bash
 python ml/train.py --data /path/to/train.csv          # writes docs/model/model.json and ml/report.json
 python ml/make_demo_pets.py                            # writes the synthetic demo pets
 python -m http.server -d docs 8080                     # open http://localhost:8080
-python -m unittest discover -s tests                   # pipeline + browser-model parity (needs node)
+python ml/guard.py                                     # writes docs/model/guard.json and ml/guard_report.json
+python -m unittest discover -s tests                   # pipelines + browser parity for both models (needs node)
+npm install && npx playwright test                     # end-to-end, desktop and phone, a video per test
 ```
 
 The website is `docs/` (served by GitHub Pages). No build step, no server.
