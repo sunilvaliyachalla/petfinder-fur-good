@@ -29,9 +29,19 @@ NAMES = ["Kopi", "Milo", "Tofu", "Mochi", "Sambal", "Belang", "Comel", "Oyen", "
          "Teh Tarik", "Bunga", "Hitam", "Satay", "Pandan", "Durian", "Ketupat", "Bubu", "Cendol", "Roti", "Si Kecil",
          "Nasi", "Kunyit", "Ais", "Rambutan", "Mee", "Lada", "Kacang", "Biskut", "Gula", "Manja", "Tomyam",
          "Halia", "Pisang", "Lemak", "Sago", "Kelapa", "Wau"]
-TRAITS = ["gentle with children", "loves long walks", "calm indoors", "a little shy at first", "very playful",
-          "good with other dogs", "litter trained", "enjoys being brushed", "curious about everything",
-          "sleeps through the night", "follows you from room to room", "already knows 'sit'"]
+TRAITS = ["gentle with children", "calm indoors", "a little shy at first", "very playful", "enjoys being brushed",
+          "curious about everything", "sleeps through the night", "follows you from room to room"]
+DOG_TRAITS = ["loves long walks", "good with other dogs", "already knows 'sit'", "walks well on a lead"]
+CAT_TRAITS = ["litter trained", "good with other cats", "loves a sunny window", "uses a scratching post"]
+MORE = [
+    "Rescued from the street and now waiting for a forever home with someone patient and kind.",
+    "Vet checked and eating well.",
+    "Happiest with a quiet routine and a warm place to sleep.",
+    "Gets along with the other rescues at the foster home.",
+    "The foster family can tell you all about daily habits before you meet.",
+    "Adopters are asked to keep up regular vet visits.",
+    "A short meet-and-greet can be arranged on weekends.",
+]
 
 
 def pet(i: int, rng: random.Random) -> dict:
@@ -42,13 +52,21 @@ def pet(i: int, rng: random.Random) -> dict:
   age = rng.choice([2, 3, 3, 4, 6, 8, 12, 18, 24, 36, 48, 60, 84, 108])
   photos = rng.choice([0, 1, 1, 2, 3, 3, 4, 5, 6, 8])
   words = rng.choice([8, 15, 25, 40, 70, 110])
-  traits = rng.sample(TRAITS, 3)
+  traits = rng.sample(TRAITS + (DOG_TRAITS if dog else CAT_TRAITS), 3)
   name = NAMES[i % len(NAMES)]
-  desc = (f"{name} is {'a' if dog else 'a'} {breeds[breed].lower()} {'dog' if dog else 'cat'}, {traits[0]}, "
-          f"{traits[1]} and {traits[2]}. ")
-  filler = "Rescued from the street and now waiting for a forever home with someone patient and kind."
-  text = (desc + " " + filler).split()
-  description = " ".join((text * 6)[:words])
+  generic = {"Mixed breed", "Domestic short hair", "Domestic medium hair", "Domestic long hair", "Tabby", "Calico",
+             "Terrier", "Poodle", "Beagle"}
+  kind = breeds[breed].lower() if breeds[breed] in generic else breeds[breed]  # Siamese, Persian stay capitalised
+  article = "an" if kind[0].lower() in "aeiou" else "a"
+  sentences = [f"{name} is {article} {kind} {'dog' if dog else 'cat'}, {traits[0]}, {traits[1]} and {traits[2]}."]
+  # Whole sentences only, until the description is about the chosen length.
+  for extra in rng.sample(MORE, len(MORE)):
+    if len(" ".join(sentences).split()) >= words:
+      break
+    sentences.append(extra)
+  if len(" ".join(sentences).split()) > words + 15 and len(sentences) > 1:
+    sentences.pop()
+  description = " ".join(sentences)
   state = rng.choices(list(STATES), weights=[30, 20, 8, 8, 6, 4, 3, 3, 3, 2, 2, 1, 1, 1, 1])[0]
   return {
       "id": f"demo-{i:03d}",
@@ -74,9 +92,14 @@ def pet(i: int, rng: random.Random) -> dict:
       "description": description,
       "rescuerListings": rng.choice([1, 2, 3, 5, 8, 15, 30]),
       "rescuer": f"Volunteer rescuer, {STATES[state]}",
-      "coveredDays": rng.choice([0, 0, 3, 7, 12, 20]),
-      "sponsors": rng.choice([0, 0, 1, 2, 4]),
+      **covered(rng),
   }
+
+
+def covered(rng: random.Random) -> dict:
+  """Days already covered by earlier (made-up) sponsors, and how many sponsors that took."""
+  days = rng.choice([0, 0, 3, 7, 12, 20])
+  return {"coveredDays": days, "sponsors": 0 if not days else max(1, days // 7 + rng.choice([0, 0, 1]))}
 
 
 def main() -> None:

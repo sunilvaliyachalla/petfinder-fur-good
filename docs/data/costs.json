@@ -4,33 +4,33 @@
   "files": {
    "index.html": 3280,
    "styles.css": 3143,
-   "app.js": 7083,
+   "app.js": 7278,
    "model.js": 2155,
    "guard.js": 1297,
    "model/model.json": 65146,
    "model/guard.json": 45743,
-   "data/pets.json": 2426,
+   "data/pets.json": 2761,
    "data/labels.json": 448,
    "data/costs.json": 1000
   },
-  "bytes_gzip": 131721,
-  "kb_gzip": 128.6
+  "bytes_gzip": 132251,
+  "kb_gzip": 129.2
  },
  "per_1000_users": {
-  "download_mb": 131.7,
+  "download_mb": 132.3,
   "hosting_rm": 0,
   "predictions_rm": 0,
   "guard_rm": 0
  },
- "first_visits_within_pages_allowance": 759180,
+ "first_visits_within_pages_allowance": 756137,
  "guard_live": {
   "free_sponsorship_checks_per_day": 100000,
   "cpu_limit_ms": 10,
   "measured_ms": {
-   "guard_load_ms": 1.3607,
-   "guard_score_ms": 0.0071,
-   "wait_model_load_ms": 2.3715,
-   "wait_model_predict_ms": 0.2674
+   "guard_load_ms": 0.7364,
+   "guard_score_ms": 0.0051,
+   "wait_model_load_ms": 1.7559,
+   "wait_model_predict_ms": 0.2194
   }
  },
  "gifts": [

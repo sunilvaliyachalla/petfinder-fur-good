@@ -35,6 +35,13 @@ function breedName(p) {
   const list = petType(p) === "cat" ? labels.catBreeds : labels.dogBreeds;
   return list[String(p.breed1)] || "Mixed breed";
 }
+// Breed names that are ordinary words go lower case mid-sentence; proper names (Siamese, Labrador Retriever) do not.
+const GENERIC_BREEDS = new Set(["Mixed breed", "Domestic short hair", "Domestic medium hair", "Domestic long hair",
+  "Tabby", "Calico", "Terrier", "Poodle", "Beagle"]);
+function breedPhrase(p) {
+  const b = breedName(p);
+  return GENERIC_BREEDS.has(b) ? b.toLowerCase() : b;
+}
 function ageText(m) {
   m = Number(m);
   if (m < 12) return `${m} month${m === 1 ? "" : "s"}`;
@@ -82,7 +89,7 @@ function renderHero() {
   const cap = $("figcaption", fig);
   cap.innerHTML = "";
   const name = document.createElement("strong");
-  name.textContent = `${p.name}, ${breedName(p).toLowerCase()} ${petType(p)}, ${ageText(p.ageMonths)}`;
+  name.textContent = `${p.name}, ${breedPhrase(p)} ${petType(p)}, ${ageText(p.ageMonths)}`;
   const line = document.createElement("span");
   line.textContent = `Expected wait about ${p.days} days. ${p.covered} covered so far; ${rm((p.days - p.covered) * DAILY_COST[petType(p)])} still needed. `;
   const btn = document.createElement("button");

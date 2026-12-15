@@ -19,6 +19,6 @@ Hackathon: PetFinder.my - AI Fur Good (Kaggle). Deadline 2027-02-28 23:59 UTC.
 - Phase 4 (2026-12-15, scheduled run under the owner's standing order): the guard's numbers come from simulated logs
   with attack patterns we wrote; the README and the site say so. Large first gifts are not caught and are left to the
   payment provider's card checks. A live deployment must run the guard server-side (phase 6 cost model).
-- Follow-up for phase 7, seen in the phase 4 videos: in `ml/make_demo_pets.py` some synthetic cat descriptions use
-  dog phrases ("loves long walks", "knows 'sit'"), some descriptions stop mid-sentence ("... and a"), and some pets
-  start with covered days but "0 sponsors". Fix before taking screenshots or recording the video.
+- Phase 7 (2026-12-15): fixed the synthetic demo pets seen in the phase 4 videos: cat descriptions no longer use dog
+  phrases, descriptions end on whole sentences, pets with covered days have at least one sponsor, and proper breed
+  names keep their capitals.
