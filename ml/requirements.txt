@@ -1,0 +1,7 @@
+# Versions the published numbers were produced with (the Kaggle notebook installs these).
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+lightgbm==4.7.0
+matplotlib==3.11.2

@@ -16,7 +16,7 @@ Outputs (only model parameters and aggregate statistics, never data rows):
   docs/model/model.json   trees, feature list, class mapping, priors
   ml/report.json          validation metrics, baselines, calibration, errors
 
-Usage: python ml/train.py --data /path/to/train.csv [--out docs/model]
+Usage: python ml/train.py --data /path/to/train.csv [--out docs/model] [--oof oof.npy] [--booster model.txt]
 """
 
 from __future__ import annotations
@@ -108,6 +108,9 @@ def main() -> None:
   parser.add_argument("--out", default="docs/model")
   parser.add_argument("--report", default="ml/report.json")
   parser.add_argument("--folds", type=int, default=5)
+  parser.add_argument("--oof", help="also save out-of-fold probabilities here (.npy, one row per listing; keep it "
+                                    "out of the repo)")
+  parser.add_argument("--booster", help="also save the final LightGBM model here (text format)")
   args = parser.parse_args()
 
   df = pd.read_csv(args.data)
@@ -203,6 +206,10 @@ def main() -> None:
       "metrics": report["model"],
       "trained_rows": int(len(df)),
   }
+  if args.oof:
+    np.save(args.oof, oof)
+  if args.booster:
+    final.booster_.save_model(args.booster)
   out = pathlib.Path(args.out)
   out.mkdir(parents=True, exist_ok=True)
   (out / "model.json").write_text(json.dumps(model_json, separators=(",", ":")))
