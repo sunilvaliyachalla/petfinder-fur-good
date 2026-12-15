@@ -2,7 +2,7 @@
  "checked": "2026-12-15",
  "first_visit": {
   "files": {
-   "index.html": 3280,
+   "index.html": 3282,
    "styles.css": 3143,
    "app.js": 7278,
    "model.js": 2155,
@@ -13,7 +13,7 @@
    "data/labels.json": 448,
    "data/costs.json": 1000
   },
-  "bytes_gzip": 132251,
+  "bytes_gzip": 132253,
   "kb_gzip": 129.2
  },
  "per_1000_users": {
@@ -22,15 +22,15 @@
   "predictions_rm": 0,
   "guard_rm": 0
  },
- "first_visits_within_pages_allowance": 756137,
+ "first_visits_within_pages_allowance": 756126,
  "guard_live": {
   "free_sponsorship_checks_per_day": 100000,
   "cpu_limit_ms": 10,
   "measured_ms": {
-   "guard_load_ms": 0.7364,
-   "guard_score_ms": 0.0051,
-   "wait_model_load_ms": 1.7559,
-   "wait_model_predict_ms": 0.2194
+   "guard_load_ms": 0.8108,
+   "guard_score_ms": 0.0046,
+   "wait_model_load_ms": 1.4103,
+   "wait_model_predict_ms": 0.1903
   }
  },
  "gifts": [

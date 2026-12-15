@@ -42,7 +42,7 @@ the site shows. Only aggregates are printed: no listing rows, descriptions or ph
 - Needs: the PetFinder.my Adoption Prediction data attached as input, and internet on (to fetch the code and pin
   library versions)."""
 
-SETUP = '''import glob, importlib.metadata as md, json, os, pathlib, subprocess, sys
+SETUP = '''import glob, importlib.metadata as md, json, os, pathlib, subprocess, sys, tempfile
 
 REPO_URL = "https://github.com/sunilvaliyachalla/petfinder-fur-good"
 REPO_COMMIT = "{commit}"  # the code this notebook reproduces
@@ -53,7 +53,7 @@ def find_repo() -> pathlib.Path:
     for cand in (os.environ.get("SPA_REPO"), ".", ".."):
         if cand and pathlib.Path(cand, "ml", "train.py").exists():
             return pathlib.Path(cand).resolve()
-    dst = pathlib.Path("/kaggle/working/petfinder-fur-good" if ON_KAGGLE else "petfinder-fur-good")
+    dst = pathlib.Path(tempfile.gettempdir(), "petfinder-fur-good")  # outside the notebook's output folder
     if not dst.exists():
         subprocess.run(["git", "clone", "--quiet", REPO_URL, str(dst)], check=True)
     subprocess.run(["git", "-C", str(dst), "checkout", "--quiet", REPO_COMMIT], check=True)
@@ -78,21 +78,37 @@ def installed(name):
 
 
 REPO, DATA = find_repo(), find_data()
+# The repository's scripts run with the library versions the published numbers were made with. They are installed
+# into a separate folder used only by those scripts, so this notebook's own kernel keeps the libraries it started with
+# (upgrading numpy under a running kernel breaks it).
 pins = dict(line.split("==") for line in (REPO / "ml/requirements.txt").read_text().split() if "==" in line)
-missing = [f"{{k}}=={{v}}" for k, v in pins.items() if installed(k) != v]
-if missing:  # the published numbers were made with these versions
-    subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", *missing], check=True)
+script_pins = {{k: v for k, v in pins.items() if k != "matplotlib"}}
+missing = [f"{{k}}=={{v}}" for k, v in script_pins.items() if installed(k) != v]
+SCRIPT_ENV = dict(os.environ)
+if missing:
+    target = pathlib.Path(tempfile.gettempdir(), "spa-pinned")
+    res = subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--only-binary=:all:", "--target",
+                          str(target), *missing], capture_output=True, text=True)
+    if res.returncode == 0:
+        SCRIPT_ENV["PYTHONPATH"] = str(target)
+        versions = "pinned (" + ", ".join(missing) + ")"
+    else:  # no wheels for this Python: run with what is here and say so
+        print(res.stderr[-1500:])
+        versions = "this environment's (pinned versions unavailable; numbers may differ in the last digits)"
+else:
+    versions = "pinned (already installed)"
 WORK = pathlib.Path("/kaggle/working/out" if ON_KAGGLE else "out")
 WORK.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(REPO / "ml"))
 commit = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 print(json.dumps({{"code": commit, "data": DATA if ON_KAGGLE else "local copy of train.csv",
-                  "installed": missing or "already pinned", "python": sys.version.split()[0]}}, indent=1))
+                  "script libraries": versions, "python": sys.version.split()[0]}}, indent=1))
 
 
 def run(script, *args):
     """Runs one of the repository's scripts; shows its errors instead of hiding them."""
-    res = subprocess.run([sys.executable, str(REPO / script), *map(str, args)], capture_output=True, text=True)
+    res = subprocess.run([sys.executable, str(REPO / script), *map(str, args)], capture_output=True, text=True,
+                         env=SCRIPT_ENV)
     if res.returncode:
         print(res.stdout[-3000:], res.stderr[-3000:])
         raise RuntimeError(f"{{script}} failed ({{res.returncode}})")
