@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "changed_at": "2026-12-15T17:47:01Z",
+  "reason": "owner: start schedule",
+  "repo": "sunilvaliyachalla/petfinder-fur-good",
+  "branch": "sponsor-a-paw",
+  "where": "cloud",
+  "chain_session": "e2c67452-887d-5277-8c04-392bfa76ca14",
+  "roadmap": "plan/ROADMAP.md",
+  "memory": "MEMORY.md"
+}
