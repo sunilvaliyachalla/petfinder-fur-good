@@ -24,5 +24,10 @@
 - After any change under docs/, run `python ml/cost_model.py` (a unit test fails if docs/data/costs.json is stale).
 - GitHub Pages' terms exclude sites mainly for commercial transactions: keep the demo in test mode; a live version
   moves the static files to a host that allows payments.
-- Last verified: 2026-12-15, phase 6 cost model: unit tests 8/8, model and guard parity OK, Playwright 14/14.
+- The writeup is generated: change `writeup/build.py`'s template, never `writeup/WRITEUP.md` by hand. Screenshots and
+  the cover come from `node writeup/media.mjs` (run it after any visible site change).
+- Kaggle notebook: https://www.kaggle.com/code/sunilkumarvachalla/sponsor-a-paw-predict-the-wait-fund-the-wait
+  (private, id 152417513). Kaggle runs Python 3.13 with older libraries; never pip-install into the kernel
+  (it broke numpy in version 1); the setup cell installs the pins into a separate folder for the scripts only.
+- Last verified: 2026-12-15, phase 7: unit tests 8/8, model and guard parity OK, Playwright 14/14.
 - Roadmap: plan/ROADMAP.md.

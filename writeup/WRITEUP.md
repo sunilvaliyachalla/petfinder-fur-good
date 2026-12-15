@@ -91,7 +91,7 @@ and its one animation is off for visitors who ask for reduced motion.
 Prices and limits were read from the providers' pages on 2026-12-15.
 
 - **Hosting:** a first visit downloads 129 KB compressed, so 1,000 visitors use 132 MB of GitHub Pages' 100 GB
-  monthly allowance (about 756,126 first visits): RM 0.
+  monthly allowance (about 756,155 first visits): RM 0.
 - **Predictions and guard:** in the visitor's browser, RM 0 per 1,000 users. A live site would run the guard where
   payments are confirmed, in a Cloudflare Worker whose free plan allows 100,000 requests a day; scoring took
   0.005 ms on our test machine.

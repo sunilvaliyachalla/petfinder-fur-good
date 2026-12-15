@@ -29,10 +29,10 @@ NAMES = ["Kopi", "Milo", "Tofu", "Mochi", "Sambal", "Belang", "Comel", "Oyen", "
          "Teh Tarik", "Bunga", "Hitam", "Satay", "Pandan", "Durian", "Ketupat", "Bubu", "Cendol", "Roti", "Si Kecil",
          "Nasi", "Kunyit", "Ais", "Rambutan", "Mee", "Lada", "Kacang", "Biskut", "Gula", "Manja", "Tomyam",
          "Halia", "Pisang", "Lemak", "Sago", "Kelapa", "Wau"]
-TRAITS = ["gentle with children", "calm indoors", "a little shy at first", "very playful", "enjoys being brushed",
-          "curious about everything", "sleeps through the night", "follows you from room to room"]
-DOG_TRAITS = ["loves long walks", "good with other dogs", "already knows 'sit'", "walks well on a lead"]
-CAT_TRAITS = ["litter trained", "good with other cats", "loves a sunny window", "uses a scratching post"]
+TRAITS = ["gentle with children", "calm indoors", "a little shy at first", "very playful", "happy to be brushed",
+          "curious about everything", "quiet through the night", "fond of following people around"]
+DOG_TRAITS = ["keen on long walks", "good with other dogs", "already trained to sit", "good on a lead"]
+CAT_TRAITS = ["litter trained", "good with other cats", "fond of a sunny window", "happy with a scratching post"]
 MORE = [
     "Rescued from the street and now waiting for a forever home with someone patient and kind.",
     "Vet checked and eating well.",
