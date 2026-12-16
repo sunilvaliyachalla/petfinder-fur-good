@@ -1,7 +1,7 @@
 {
-  "enabled": true,
-  "changed_at": "2026-12-15T17:47:01Z",
-  "reason": "owner: start schedule",
+  "enabled": false,
+  "changed_at": "2026-12-16T01:46:17Z",
+  "reason": "owner: stop all schedule",
   "repo": "sunilvaliyachalla/petfinder-fur-good",
   "branch": "sponsor-a-paw",
   "where": "cloud",
